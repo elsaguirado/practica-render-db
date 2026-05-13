@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Usuarios</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        .usuario { margin-bottom: 10px; padding: 10px; border: 1px solid #ddd; }
+        .btn-borrar { color: red; cursor: pointer; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Lista de Usuarios (Render DB)</h1>
+    
+    <ul>
+        {% for u in usuarios %}
+            <li class="usuario">
+                <strong>ID:</strong> {{ u.id }} | <strong>Nombre:</strong> {{ u.nombre }} 
+                <a href="/eliminar/{{ u.id }}" class="btn-borrar">[Eliminar]</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+    <h2>Añadir Nuevo Usuario</h2>
+    <form action="/add" method="POST">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <button type="submit">Guardar en BD</button>
+    </form>
+</body>
+</html>
